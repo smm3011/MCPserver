@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Hub | مرجع جامع سرورهای مفید MCP</title>
+    <meta name="description" content="مرجع سریع آدرس‌های رسمی Remote MCP و آموزش گام‌به‌گام اتصال در کلاد و جمنای">
+    <meta property="og:title" content="MCP Hub | مرجع جامع سرورهای مفید MCP">
+    <meta property="og:description" content="لیست آدرس‌ها و تنظیمات آماده سرورهای MCP برای Claude، Gemini و Cursor">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M26 38a8 8 0 010-11.3l6-6a8 8 0 1111.3 11.3l-2.5 2.5M38 26a8 8 0 010 11.3l-6 6a8 8 0 11-11.3-11.3l2.5-2.5' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- فونت فارسی وزیرمتن و فونت کد جت‌برینز -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* اسکرول افقی روان و قابل مشاهده برای دسته‌بندی‌ها در موبایل و دسکتاپ */
+        .category-scroll {
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(99, 102, 241, 0.45) transparent;
+        }
+        .category-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .category-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .category-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(99, 102, 241, 0.4);
+            border-radius: 9999px;
+        }
+        .category-scroll::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(99, 102, 241, 0.7);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- هدر و نوار ناوبری -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- لوگو -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight block leading-none">MCP Hub</span>
+                </div>
+            </div>
+
+            <!-- دکمه‌های ناوبری -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="themeToggle" onclick="toggleTheme()" aria-label="تغییر تم" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                    <!-- آیکون خورشید (نمایش در حالت تاریک) -->
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- آیکون ماه (نمایش در حالت روشن) -->
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی صفحه با تب‌های متصل به کادر -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-16">
+        <!-- تب‌های اصلی تمام‌عرض (۵۰٪ / ۵۰٪) -->
+        <div class="grid grid-cols-2 w-full gap-2 sm:gap-3 relative z-20">
+            <button
+                id="mainTabDirectory"
+                onclick="switchMainTab('directory')"
+                class="w-full py-3.5 sm:py-4 px-3 sm:px-6 rounded-t-2xl text-sm sm:text-base font-extrabold transition-all flex items-center justify-center gap-2.5 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border-t-2 border-x-2 border-b-0 border-indigo-500/70 dark:border-indigo-500/60 -mb-[2px]"
+            >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <span>مرجع سرورهای MCP</span>
+            </button>
+            <button
+                id="mainTabGuide"
+                onclick="switchMainTab('guide')"
+                class="w-full py-3.5 sm:py-4 px-3 sm:px-6 rounded-t-2xl text-sm sm:text-base font-extrabold transition-all flex items-center justify-center gap-2.5 bg-slate-200/70 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-200 border-t-2 border-x-2 border-b-0 border-transparent"
+            >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>آموزش اضافه کردن MCP ها</span>
+            </button>
+        </div>
+
+        <!-- کادر یکپارچه و متصل به تب فعال -->
+        <div id="mainTabPanel" class="relative z-10 rounded-b-3xl rounded-tl-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/70 dark:border-indigo-500/60 p-4 sm:p-6 shadow-sm overflow-hidden">
+            <!-- تب اول: مرجع سرورهای MCP -->
+            <div id="mainViewDirectory" class="min-w-0">
+                <!-- عنوان و نوار جستجو -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            مرجع سریع سرورهای <span class="text-indigo-600 dark:text-indigo-400">MCP</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            لیست آدرس‌ها (<span id="totalCount" class="font-bold text-slate-800 dark:text-slate-200">0</span> سرور فعال)
+                        </p>
+                    </div>
+
+                    <!-- نوار جستجو -->
+                    <div class="w-full md:w-96 relative">
+                        <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            oninput="renderServers()"
+                            placeholder="جستجو در نام، کاربرد یا آدرس..."
+                            class="w-full pr-10 pl-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm placeholder:text-slate-400 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- دکمه‌های دسته‌بندی با اسکرول افقی روان در موبایل -->
+                <div class="w-full max-w-full mb-4">
+                    <div id="categoryFilters" class="category-scroll flex flex-nowrap items-center gap-2 w-full overflow-x-auto pb-2.5">
+                        <!-- توسط جاوااسکریپت پر می‌شود -->
+                    </div>
+                </div>
+
+                <!-- لیست سطری و شماره‌گذاری‌شده -->
+                <div id="serversGrid" class="flex flex-col gap-3">
+                    <!-- سطرها توسط جاوااسکریپت ساخته می‌شوند -->
+                </div>
+
+                <!-- وضعیت خالی بودن جستجو -->
+                <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">سرور MCP با این مشخصات پیدا نشد</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">عبارت جستجو را تغییر بده یا فیلتر دسته‌بندی را روی همه سرورها بگذار.</p>
+                    <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-sm font-medium transition-colors">
+                        نمایش همه سرورها
+                    </button>
+                </div>
+            </div>
+
+            <!-- تب دوم: آموزش اضافه کردن MCP سرورها در کلاد و جمنای -->
+            <section id="mcpGuideSection" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30 mb-2">
+                        راهنمای گام‌به‌گام متنی
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                        آموزش اضافه کردن MCP سرورها در کلاد و جمنای
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        پس از کپی کردن آدرس هر سرور از تب «مرجع سرورهای MCP»، مطابق مسیرهای زیر آن را به هوش مصنوعی خود متصل کنید.
+                    </p>
+                </div>
+
+                <!-- تب‌های انتخاب پلتفرم -->
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start sm:self-auto">
+                    <button
+                        id="guideTabClaude"
+                        onclick="switchGuideTab('claude')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm"
+                    >
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        کلاد (Claude)
+                    </button>
+                    <button
+                        id="guideTabGemini"
+                        onclick="switchGuideTab('gemini')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    >
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                        جمنای (Gemini)
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوای تب کلاد (Claude) -->
+            <div id="guideContentClaude" class="grid grid-cols-1 gap-4">
+                <!-- مرحله ۱ کلاد -->
+                <div class="rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-sm font-extrabold flex items-center justify-center font-mono shrink-0 mt-0.5">1</span>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2">ورود به بخش Connectors در تنظیمات کلاد</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                                وارد نسخه وب (<code dir="ltr" class="font-mono text-indigo-500">claude.ai</code>) یا اپلیکیشن دسکتاپ کلاد شوید و مسیر زیر را دنبال کنید:
+                            </p>
+                            <div dir="ltr" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
+                                <span>Profile (پایین چپ)</span>
+                                <span class="text-amber-500">→</span>
+                                <span>Settings</span>
+                                <span class="text-amber-500">→</span>
+                                <span>Plugin</span>
+                                <span class="text-amber-500">→</span>
+                                <span>Connectors</span>
+                                <span class="text-amber-500">→</span>
+                                <span class="font-bold text-indigo-600 dark:text-indigo-400">Add custom connector</span>
+                            </div>
+                            <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 rounded-xl px-3.5 py-2.5">
+                                <strong class="text-amber-600 dark:text-amber-400">نکته:</strong>
+                                اگر گزینه <strong class="text-slate-800 dark:text-slate-200">Add</strong> را ندیدید، ابتدا روی <code dir="ltr" class="font-mono font-semibold text-indigo-600 dark:text-indigo-400 mx-0.5">Browse Plugin</code> کلیک کنید، سپس وارد <code dir="ltr" class="font-mono font-semibold text-slate-800 dark:text-slate-200 mx-0.5">Connectors</code> شوید و در نهایت گزینه <code dir="ltr" class="font-mono font-semibold text-indigo-600 dark:text-indigo-400 mx-0.5">Add custom connectors</code> را بزنید.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مرحله ۲ کلاد -->
+                <div class="rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-sm font-extrabold flex items-center justify-center font-mono shrink-0 mt-0.5">2</span>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2">وارد کردن نام و آدرس Remote MCP</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc list-inside">
+                                <li>در کادر <strong class="text-slate-800 dark:text-slate-200">Name</strong> یک نام دلخواه بنویسید (مثلاً <code dir="ltr" class="font-mono text-indigo-500">Canva MCP</code>).</li>
+                                <li>در کادر <strong class="text-slate-800 dark:text-slate-200">Remote MCP server URL</strong> آدرس <code dir="ltr" class="font-mono text-cyan-600 dark:text-cyan-400">https://...</code> کپی‌شده از تب «مرجع سرورهای MCP» را جای‌گذاری کنید.</li>
+                                <li>در نهایت روی دکمه <strong class="text-indigo-600 dark:text-indigo-400">Add</strong> کلیک کنید.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مرحله ۳ کلاد -->
+                <div class="rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 text-sm font-extrabold flex items-center justify-center font-mono shrink-0 mt-0.5">3</span>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2">تأیید دسترسی (Connect) و فعال‌سازی در چت</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                                روبه‌روی سرور اضافه‌شده روی دکمه <strong class="text-slate-800 dark:text-slate-200">Connect</strong> کلیک کنید تا پنجره ورود حساب (OAuth) باز شود و دسترسی را تأیید کنید. سپس در یک چت جدید:
+                            </p>
+                            <div dir="ltr" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
+                                <span>Chat Box</span>
+                                <span class="text-amber-500">→</span>
+                                <span>Search and tools (آیکون ابزار)</span>
+                                <span class="text-amber-500">→</span>
+                                <span class="font-bold text-emerald-600 dark:text-emerald-400">فعال کردن تیک سرور</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نکته تکمیلی کلاد دسکتاپ -->
+                <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 p-4">
+                    <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
+                        <strong>روش جایگزین (فایل کانفیگ در Claude Desktop):</strong> اگر می‌خواهید سرور را دستی با JSON اضافه کنید، وارد مسیر
+                        <code dir="ltr" class="font-mono font-semibold mx-1">Settings → Developer → Edit Config</code>
+                        شوید، کد دکمه <strong>JSON</strong> سرور مورد نظر را داخل فایل
+                        <code dir="ltr" class="font-mono font-semibold mx-1">claude_desktop_config.json</code>
+                        قرار دهید و کلاد دسکتاپ را یک بار کامل ببندید و دوباره باز کنید.
+                    </p>
+                </div>
+            </div>
+
+            <!-- محتوای تب جمنای (Gemini) -->
+            <div id="guideContentGemini" class="hidden grid-cols-1 gap-4">
+                <!-- مرحله ۱ جمنای -->
+                <div class="rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 text-sm font-extrabold flex items-center justify-center font-mono shrink-0 mt-0.5">1</span>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2">روش سریع: افزودن با دستور Gemini CLI</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                                اگر از <strong class="text-slate-800 dark:text-slate-200">Gemini CLI</strong> استفاده می‌کنید، ترمینال سیستم (CMD، PowerShell یا Terminal) را باز کرده و دستور زیر را با نام و آدرس سرور دلخواه خود اجرا کنید:
+                            </p>
+                            <div class="flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5">
+                                <code dir="ltr" class="text-xs font-mono text-sky-600 dark:text-sky-300 overflow-x-auto">gemini mcp add --transport http canva https://mcp.canva.com/mcp</code>
+                                <button onclick="copyText('gemini mcp add --transport http canva https://mcp.canva.com/mcp', 'دستور Gemini CLI کپی شد!')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-colors">کپی دستور</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مرحله ۲ جمنای -->
+                <div class="rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 text-sm font-extrabold flex items-center justify-center font-mono shrink-0 mt-0.5">2</span>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2">روش دستی و مرسوم</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                                برای اضافه کردن مستقیم سرور بدون نیاز به کدنویسی، در محیط جمنای مسیر زیر را دنبال کنید:
+                            </p>
+                            <div dir="ltr" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200 mb-3">
+                                <span>More</span>
+                                <span class="text-sky-500">→</span>
+                                <span>Customize</span>
+                                <span class="text-sky-500">→</span>
+                                <span>Connector</span>
+                                <span class="text-sky-500">→</span>
+                                <span class="font-bold text-indigo-600 dark:text-indigo-400">Custom</span>
+                            </div>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc list-inside">
+                                <li>یک نام دلخواه بنویسید و <strong class="text-slate-800 dark:text-slate-200">آدرس MCP مورد نظر</strong> (کپی‌شده از تب «مرجع سرورهای MCP») را در کادر آدرس وارد کنید.</li>
+                                <li>روی دکمه افزودن و ذخیره (<strong class="text-sky-600 dark:text-sky-400">Add / Save</strong>) کلیک کنید.</li>
+                                <li>در صورت نیاز به ورود حساب، دسترسی (<strong class="text-slate-800 dark:text-slate-200">Connect / OAuth</strong>) را تأیید کنید تا سرور فعال و آماده استفاده در چت شود.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مرحله ۳ جمنای -->
+                <div class="rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 text-sm font-extrabold flex items-center justify-center font-mono shrink-0 mt-0.5">3</span>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-2">بررسی اتصال و احراز هویت با دستور /mcp</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed list-disc list-inside">
+                                <li>محیط جمنای را اجرا کنید (در ترمینال دستور <code dir="ltr" class="font-mono text-sky-500">gemini</code> را بزنید).</li>
+                                <li>دستور <code dir="ltr" class="font-mono text-sky-500">/mcp</code> را ارسال کنید تا لیست سرورهای متصل نمایش داده شود.</li>
+                                <li>اگر سرور نیاز به ورود حساب (OAuth) داشته باشد، لینک احراز هویت در مرورگر باز می‌شود؛ پس از تأیید، وضعیت سرور به <strong class="text-emerald-600 dark:text-emerald-400">Ready</strong> تغییر می‌کند و ابزارها آماده استفاده هستند.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>ساخته‌شده برای دسترسی سریع به اکوسیستم <span class="font-semibold text-slate-700 dark:text-slate-200">Model Context Protocol</span></p>
+            <div class="flex items-center gap-4">
+                <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">مستندات رسمی MCP</a>
+                <span>•</span>
+                <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">مخزن رسمی گیت‌هاب</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- مودال نمایش تنظیمات JSON -->
+    <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <h3 id="modalTitle" class="font-bold text-lg">تنظیمات اتصال</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">این قطعه کد را در فایل کانفیگ کلاینت MCP خود قرار دهید</p>
+                </div>
+                <button onclick="closeConfigModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 text-xs text-slate-400">
+                        <span class="font-mono">mcp_config.json</span>
+                        <button onclick="copyModalConfig()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-sans transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            کپی کد
+                        </button>
+                    </div>
+                    <pre id="modalCode" dir="ltr" class="p-4 text-xs sm:text-sm font-mono text-emerald-400 overflow-x-auto leading-relaxed"></pre>
+                </div>
+                <p id="modalNote" class="mt-4 text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- اعلان شناور (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl text-sm font-medium">
+            <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toastMessage">کپی شد!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // داده‌های پیش‌فرض سرورهای رسمی و واقعی Remote MCP
+        // ==========================================
+        const DEFAULT_SERVERS = [
+            {
+                id: 'canva',
+                name: 'Canva MCP',
+                category: 'productivity',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.canva.com/mcp',
+                description: 'ساخت و ویرایش طرح‌های گرافیکی، اسلاید و محتوای بصری، جستجو در طرح‌ها، تغییر سایز و خروجی گرفتن در فرمت‌های مختلف از Canva.',
+                docsUrl: 'https://www.canva.dev/docs/apps/mcp/',
+                configKey: 'canva',
+                config: {
+                    url: 'https://mcp.canva.com/mcp'
+                },
+                note: 'سرور ریموت رسمی Canva با ورود مستقیم از طریق OAuth در مرورگر (بدون نیاز به نصب محلی).'
+            },
+            {
+                id: 'notion',
+                name: 'Notion MCP',
+                category: 'productivity',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.notion.com/mcp',
+                description: 'جستجو، مطالعه، ایجاد و ویرایش مستقیم صفحات و دیتابیس‌های فضای کاری Notion.',
+                docsUrl: 'https://developers.notion.com/docs/mcp',
+                configKey: 'notion',
+                config: {
+                    url: 'https://mcp.notion.com/mcp'
+                },
+                note: 'سرور ریموت رسمی میزبانی‌شده توسط Notion با ورود سریع OAuth.'
+            },
+            {
+                id: 'apify',
+                name: 'Apify MCP',
+                category: 'web',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.apify.com/',
+                description: 'اتصال هوش مصنوعی به هزاران ابزار آماده (Actors) برای وب اسکرپینگ، استخراج داده از سایت‌ها و شبکه‌های اجتماعی و اتوماسیون وب.',
+                docsUrl: 'https://docs.apify.com/mcp',
+                configKey: 'apify',
+                config: {
+                    url: 'https://mcp.apify.com/'
+                },
+                note: 'احراز هویت از طریق OAuth مرورگر یا ارسال Apify API Token در هدر انجام می‌شود.'
+            },
+            {
+                id: 'github',
+                name: 'GitHub MCP',
+                category: 'dev',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://api.githubcopilot.com/mcp/',
+                description: 'سرور رسمی گیت‌هاب برای مدیریت مخازن، بررسی Pull Requestها، ایجاد ایشو، اکشن‌ها و جستجوی کد.',
+                docsUrl: 'https://github.com/github/github-mcp-server',
+                configKey: 'github',
+                config: {
+                    url: 'https://api.githubcopilot.com/mcp/'
+                },
+                note: 'احراز هویت از طریق OAuth مرورگر یا Personal Access Token انجام می‌شود.'
+            },
+            {
+                id: 'context7',
+                name: 'Context7 MCP',
+                category: 'dev',
+                popular: true,
+                badge: 'محبوب',
+                type: 'sse',
+                address: 'https://mcp.context7.com/mcp',
+                description: 'دریافت مستندات کاملاً به‌روز و مثال‌های کد جدیدترین نسخه کتابخانه‌ها و فریم‌ورک‌ها از Upstash.',
+                docsUrl: 'https://github.com/upstash/context7',
+                configKey: 'context7',
+                config: {
+                    url: 'https://mcp.context7.com/mcp'
+                },
+                note: 'بدون کلید API هم قابل استفاده است؛ با ثبت کلید رایگان، سقف درخواست‌ها افزایش می‌یابد.'
+            },
+            {
+                id: 'supabase',
+                name: 'Supabase MCP',
+                category: 'database',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.supabase.com/mcp',
+                description: 'مدیریت پروژه‌های Supabase، بررسی جداول، اجرای کوئری SQL و خواندن لاگ‌ها و تنظیمات دیتابیس.',
+                docsUrl: 'https://supabase.com/docs/guides/getting-started/mcp',
+                configKey: 'supabase',
+                config: {
+                    url: 'https://mcp.supabase.com/mcp'
+                },
+                note: 'می‌توانید پارامتر ?read_only=true را برای امنیت بیشتر به انتهای آدرس اضافه کنید.'
+            },
+            {
+                id: 'figma',
+                name: 'Figma MCP',
+                category: 'dev',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.figma.com/mcp',
+                description: 'خواندن ساختار طراحی‌ها، دیزاین سیستم و تبدیل دقیق فریم‌های فیگما به کد رابط کاربری.',
+                docsUrl: 'https://help.figma.com/hc/en-us/articles/32132100833559',
+                configKey: 'figma',
+                config: {
+                    url: 'https://mcp.figma.com/mcp'
+                },
+                note: 'اتصال مستقیم به حساب Figma از طریق OAuth.'
+            },
+            {
+                id: 'linear',
+                name: 'Linear MCP',
+                category: 'productivity',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.linear.app/mcp',
+                description: 'جستجو، ساخت و به‌روزرسانی تسک‌ها، اسپرینت‌ها، پروژه‌ها و کامنت‌های تیمی در Linear.',
+                docsUrl: 'https://linear.app/docs/mcp',
+                configKey: 'linear',
+                config: {
+                    url: 'https://mcp.linear.app/mcp'
+                },
+                note: 'از ورود OAuth و همچنین API Key پشتیبانی می‌کند.'
+            },
+            {
+                id: 'sentry',
+                name: 'Sentry MCP',
+                category: 'dev',
+                popular: true,
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.sentry.dev/mcp',
+                description: 'بررسی خطاها، Issueها، Traceها و عیب‌یابی سریع مشکلات پروداکشن به کمک هوش مصنوعی.',
+                docsUrl: 'https://mcp.sentry.dev',
+                configKey: 'sentry',
+                config: {
+                    url: 'https://mcp.sentry.dev/mcp'
+                },
+                note: 'احراز هویت امن از طریق OAuth حساب Sentry.'
+            },
+            {
+                id: 'exa',
+                name: 'Exa Search MCP',
+                category: 'web',
+                popular: true,
+                badge: 'محبوب',
+                type: 'sse',
+                address: 'https://mcp.exa.ai/mcp',
+                description: 'جستجوی دقیق وب و استخراج محتوای فنی و مثال‌های کد بدون نویز برای تحقیق و کدنویسی.',
+                docsUrl: 'https://docs.exa.ai/reference/exa-mcp',
+                configKey: 'exa',
+                config: {
+                    url: 'https://mcp.exa.ai/mcp'
+                },
+                note: 'برای جستجوی زنده وب و دریافت کانتکست برنامه‌نویسی بسیار سریع و دقیق است.'
+            },
+            {
+                id: 'atlassian',
+                name: 'Atlassian MCP (Jira & Confluence)',
+                category: 'productivity',
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.atlassian.com/v2/mcp',
+                description: 'اتصال یکپارچه به Jira و Confluence برای مدیریت تیکت‌ها، مستندات سازمانی و پروژه‌ها.',
+                docsUrl: 'https://support.atlassian.com',
+                configKey: 'atlassian',
+                config: {
+                    url: 'https://mcp.atlassian.com/v2/mcp'
+                },
+                note: 'پشتیبانی کامل از OAuth 2.1 و API Token.'
+            },
+            {
+                id: 'stripe',
+                name: 'Stripe MCP',
+                category: 'database',
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.stripe.com',
+                description: 'تعامل با API استرایپ، مدیریت مشتریان، اشتراک‌ها، فاکتورها و جستجو در مستندات پرداخت.',
+                docsUrl: 'https://docs.stripe.com/mcp',
+                configKey: 'stripe',
+                config: {
+                    url: 'https://mcp.stripe.com'
+                },
+                note: 'اتصال با OAuth یا کلید محدودشده Agent API Key.'
+            },
+            {
+                id: 'vercel',
+                name: 'Vercel MCP',
+                category: 'system',
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.vercel.com/mcp',
+                description: 'بررسی دیپلوی‌ها، خواندن لاگ‌های بیلد، آنالیز پیش‌نمایش‌ها و مدیریت پروژه‌های Vercel.',
+                docsUrl: 'https://vercel.com/docs/mcp/vercel-mcp',
+                configKey: 'vercel',
+                config: {
+                    url: 'https://mcp.vercel.com/mcp'
+                },
+                note: 'ورود مستقیم با حساب Vercel از طریق OAuth.'
+            },
+            {
+                id: 'cloudflare-docs',
+                name: 'Cloudflare Docs MCP',
+                category: 'system',
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://docs.mcp.cloudflare.com/mcp',
+                description: 'دسترسی مستقیم و سریع به کل مستندات به‌روز سرویس‌های Cloudflare، Workers و Agents.',
+                docsUrl: 'https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/',
+                configKey: 'cloudflare-docs',
+                config: {
+                    url: 'https://docs.mcp.cloudflare.com/mcp'
+                },
+                note: 'کاملاً عمومی و بدون نیاز به احراز هویت.'
+            },
+            {
+                id: 'deepwiki',
+                name: 'DeepWiki MCP',
+                category: 'dev',
+                badge: 'کاربردی',
+                type: 'sse',
+                address: 'https://mcp.deepwiki.com/mcp',
+                description: 'تحلیل معماری و پرسش‌وپاسخ ساختاریافته درباره هر مخزن عمومی گیت‌هاب بدون نیاز به کلون کردن.',
+                docsUrl: 'https://docs.devin.ai/work-with-devin/deepwiki-mcp',
+                configKey: 'deepwiki',
+                config: {
+                    url: 'https://mcp.deepwiki.com/mcp'
+                },
+                note: 'رایگان برای مخازن عمومی گیت‌هاب و بدون نیاز به کلید API.'
+            },
+            {
+                id: 'huggingface',
+                name: 'Hugging Face MCP',
+                category: 'system',
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://huggingface.co/mcp',
+                description: 'جستجو در مدل‌های هوش مصنوعی، دیتاست‌ها، مقالات و اجرای ابزارهای Spaces در Hugging Face.',
+                docsUrl: 'https://huggingface.co/docs',
+                configKey: 'huggingface',
+                config: {
+                    url: 'https://huggingface.co/mcp'
+                },
+                note: 'امکان اتصال سریع با حساب Hugging Face.'
+            },
+            {
+                id: 'tavily',
+                name: 'Tavily Search MCP',
+                category: 'web',
+                badge: 'رسمی',
+                type: 'sse',
+                address: 'https://mcp.tavily.com/mcp',
+                description: 'موتور جستجوی اختصاصی برای ایجنت‌های هوش مصنوعی با قابلیت استخراج مستقیم محتوای صفحات وب.',
+                docsUrl: 'https://docs.tavily.com/documentation/mcp',
+                configKey: 'tavily',
+                config: {
+                    url: 'https://mcp.tavily.com/mcp'
+                },
+                note: 'نیاز به کلید API رایگان یا تجاری Tavily دارد.'
+            }
+        ];
+
+        const CATEGORIES = [
+            { id: 'all', label: 'همه سرورها' },
+            { id: 'popular', label: '⭐ پرکاربردها' },
+            { id: 'dev', label: 'توسعه و کد' },
+            { id: 'web', label: 'جستجو و وب' },
+            { id: 'database', label: 'دیتابیس و بک‌اند' },
+            { id: 'productivity', label: 'بهره‌وری و تیم' },
+            { id: 'system', label: 'کلود و هوش مصنوعی' }
+        ];
+
+        // ترتیب اختصاصی تب «پرکاربردها»
+        const POPULAR_ORDER = [
+            'canva',
+            'notion',
+            'apify',
+            'github',
+            'context7',
+            'supabase',
+            'figma',
+            'linear',
+            'sentry',
+            'exa'
+        ];
+
+        // وضعیت برنامه
+        let servers = [];
+        let activeCategory = 'all';
+        let currentModalJson = '';
+
+        // ==========================================
+        // بارگذاری سرورها (پیش‌فرض + شخصی)
+        // ==========================================
+        function loadServers() {
+            let customServers = [];
+            try {
+                const raw = localStorage.getItem('custom_mcp_servers');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        customServers = parsed;
+                    }
+                }
+            } catch (e) {
+                customServers = [];
+            }
+            servers = [...customServers, ...DEFAULT_SERVERS];
+            const totalEl = document.getElementById('totalCount');
+            if (totalEl) {
+                totalEl.textContent = servers.length;
+            }
+        }
+
+        // ==========================================
+        // تبدیل شناسه دسته‌بندی به عنوان فارسی
+        // ==========================================
+        function getCategoryLabel(catId) {
+            const found = CATEGORIES.find(c => c.id === catId);
+            return found ? found.label : 'عمومی';
+        }
+
+        // ==========================================
+        // رندر تب‌های دسته‌بندی
+        // ==========================================
+        function renderCategories() {
+            const container = document.getElementById('categoryFilters');
+            if (!container) return;
+
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const activeClasses = isActive
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/25'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500';
+                return `
+                    <button
+                        onclick="selectCategory('${cat.id}')"
+                        class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all ${activeClasses}"
+                    >
+                        ${escapeHtml(cat.label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderServers();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            const searchEl = document.getElementById('searchInput');
+            if (searchEl) searchEl.value = '';
+            renderCategories();
+            renderServers();
+        }
+
+        // ==========================================
+        // رندر لیست سطری و شماره‌گذاری‌شده سرورها
+        // ==========================================
+        function renderServers() {
+            const grid = document.getElementById('serversGrid');
+            const emptyState = document.getElementById('emptyState');
+            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+            const filtered = servers.filter(item => {
+                let matchesCat = true;
+                if (activeCategory === 'popular') {
+                    matchesCat = Boolean(item.popular);
+                } else if (activeCategory !== 'all') {
+                    matchesCat = item.category === activeCategory;
+                }
+
+                if (!matchesCat) return false;
+                if (!query) return true;
+
+                const haystack = [
+                    item.name,
+                    item.description,
+                    item.address,
+                    item.badge,
+                    getCategoryLabel(item.category)
+                ].filter(Boolean).join(' ').toLowerCase();
+
+                return haystack.includes(query);
+            });
+
+            // مرتب‌سازی مستقل برای هر تب
+            if (activeCategory === 'popular') {
+                filtered.sort((a, b) => {
+                    const rankA = POPULAR_ORDER.indexOf(a.id);
+                    const rankB = POPULAR_ORDER.indexOf(b.id);
+                    return (rankA === -1 ? 999 : rankA) - (rankB === -1 ? 999 : rankB);
+                });
+            } else if (activeCategory === 'all') {
+                filtered.sort((a, b) => {
+                    if (a.isCustom && !b.isCustom) return -1;
+                    if (!a.isCustom && b.isCustom) return 1;
+                    return a.name.localeCompare(b.name, 'en');
+                });
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <article class="group rounded-2xl bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-400/70 dark:hover:border-indigo-500/60 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-all shadow-sm hover:shadow-md">
+                    <!-- بخش شماره، عنوان و توضیحات -->
+                    <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                        <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0 mt-0.5 font-mono">
+                            ${idx + 1}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+                                    ${escapeHtml(item.name)}
+                                </h2>
+                                ${item.badge ? `
+                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-medium bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30">
+                                        ${escapeHtml(item.badge)}
+                                    </span>
+                                ` : ''}
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                                    ${escapeHtml(getCategoryLabel(item.category))} • ${item.type === 'sse' ? 'Remote HTTP' : 'Local STDIO'}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                                ${escapeHtml(item.description)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- بخش آدرس و دکمه‌های عملیات -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 lg:w-[29rem] shrink-0">
+                        <div class="flex-1 min-w-0 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 flex items-center">
+                            <code dir="ltr" class="text-xs font-mono text-slate-700 dark:text-cyan-300 truncate w-full text-left" title="${escapeHtml(item.address)}">
+                                ${escapeHtml(item.address)}
+                            </code>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button
+                                onclick="copyText('${escapeJs(item.address)}', 'آدرس ${escapeJs(item.name)} کپی شد!')"
+                                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-sm shadow-indigo-600/25 transition-all"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                کپی آدرس
+                            </button>
+
+                            <button
+                                onclick="openConfigModal('${escapeJs(item.id)}')"
+                                title="نمایش کد تنظیمات JSON"
+                                class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium transition-colors"
+                            >
+                                JSON
+                            </button>
+
+                            ${item.docsUrl ? `
+                                <a
+                                    href="${escapeHtml(item.docsUrl)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="مشاهده مستندات"
+                                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                </a>
+                            ` : ''}
+
+                            ${item.isCustom ? `
+                                <button onclick="deleteCustomServer('${escapeJs(item.id)}')" title="حذف از لیست شخصی" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==========================================
+        // مدیریت مودال تنظیمات JSON
+        // ==========================================
+        function openConfigModal(serverId) {
+            const item = servers.find(s => s.id === serverId);
+            if (!item) return;
+
+            const payload = {
+                mcpServers: {
+                    [item.configKey || item.id]: item.config
+                }
+            };
+            currentModalJson = JSON.stringify(payload, null, 2);
+
+            document.getElementById('modalTitle').textContent = `تنظیمات ${item.name}`;
+            document.getElementById('modalCode').textContent = currentModalJson;
+            document.getElementById('modalNote').textContent = item.note || '';
+
+            const modal = document.getElementById('configModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfigModal() {
+            const modal = document.getElementById('configModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyModalConfig() {
+            copyText(currentModalJson, 'کد تنظیمات JSON کپی شد!');
+        }
+
+        // ==========================================
+        // ابزارهای کمکی (کپی امن، تم، Toast)
+        // ==========================================
+        function copyText(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message || 'کپی شد!');
+            } catch (err) {
+                showToast('خطا در کپی کردن متن');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                try { localStorage.setItem('mcp_theme', 'light'); } catch (e) {}
+            } else {
+                html.classList.add('dark');
+                try { localStorage.setItem('mcp_theme', 'dark'); } catch (e) {}
+            }
+        }
+
+        // ==========================================
+        // جابه‌جایی تب‌های آموزش کلاد و جمنای
+        // ==========================================
+        function switchGuideTab(platform) {
+            const claudeBtn = document.getElementById('guideTabClaude');
+            const geminiBtn = document.getElementById('guideTabGemini');
+            const claudeContent = document.getElementById('guideContentClaude');
+            const geminiContent = document.getElementById('guideContentGemini');
+
+            const activeClasses = ['bg-white', 'dark:bg-indigo-600', 'text-slate-900', 'dark:text-white', 'shadow-sm'];
+            const inactiveClasses = ['text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white'];
+
+            if (platform === 'claude') {
+                claudeBtn.classList.add(...activeClasses);
+                claudeBtn.classList.remove(...inactiveClasses);
+                geminiBtn.classList.remove(...activeClasses);
+                geminiBtn.classList.add(...inactiveClasses);
+
+                claudeContent.classList.remove('hidden');
+                claudeContent.classList.add('grid');
+                geminiContent.classList.add('hidden');
+                geminiContent.classList.remove('grid');
+            } else {
+                geminiBtn.classList.add(...activeClasses);
+                geminiBtn.classList.remove(...inactiveClasses);
+                claudeBtn.classList.remove(...activeClasses);
+                claudeBtn.classList.add(...inactiveClasses);
+
+                geminiContent.classList.remove('hidden');
+                geminiContent.classList.add('grid');
+                claudeContent.classList.add('hidden');
+                claudeContent.classList.remove('grid');
+            }
+        }
+
+        // ==========================================
+        // مودال بزرگ‌نمایی اسکرین‌شات‌های آموزش
+        // ==========================================
+        // جابه‌جایی تب‌های اصلی صفحه (مرجع / آموزش)
+        // ==========================================
+        function switchMainTab(tab) {
+            const dirBtn = document.getElementById('mainTabDirectory');
+            const guideBtn = document.getElementById('mainTabGuide');
+            const dirView = document.getElementById('mainViewDirectory');
+            const guideView = document.getElementById('mcpGuideSection');
+            const panel = document.getElementById('mainTabPanel');
+
+            const activeClasses = [
+                'bg-white', 'dark:bg-slate-900',
+                'text-indigo-600', 'dark:text-indigo-400',
+                'border-indigo-500/70', 'dark:border-indigo-500/60',
+                '-mb-[2px]'
+            ];
+            const inactiveClasses = [
+                'bg-slate-200/70', 'dark:bg-slate-900/40',
+                'text-slate-600', 'dark:text-slate-400',
+                'hover:bg-slate-200', 'dark:hover:bg-slate-800/70',
+                'hover:text-slate-900', 'dark:hover:text-slate-200',
+                'border-transparent'
+            ];
+
+            if (tab === 'directory') {
+                dirBtn.classList.add(...activeClasses);
+                dirBtn.classList.remove(...inactiveClasses);
+                guideBtn.classList.remove(...activeClasses);
+                guideBtn.classList.add(...inactiveClasses);
+
+                panel.classList.add('rounded-tl-2xl');
+                panel.classList.remove('rounded-tr-2xl');
+
+                dirView.classList.remove('hidden');
+                guideView.classList.add('hidden');
+            } else {
+                guideBtn.classList.add(...activeClasses);
+                guideBtn.classList.remove(...inactiveClasses);
+                dirBtn.classList.remove(...activeClasses);
+                dirBtn.classList.add(...inactiveClasses);
+
+                panel.classList.add('rounded-tr-2xl');
+                panel.classList.remove('rounded-tl-2xl');
+
+                guideView.classList.remove('hidden');
+                dirView.classList.add('hidden');
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJs(str) {
+            return String(str || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"')
+                .replace(/\n/g, '\\n')
+                .replace(/\r/g, '\\r');
+        }
+
+        // بستن مودال‌ها با کلیک روی پس‌زمینه یا کلید Escape
+        document.getElementById('configModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'configModal') closeConfigModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeConfigModal();
+            }
+        });
+
+        // راه‌اندازی اولیه صفحه و بازیابی تم ذخیره‌شده
+        (function init() {
+            try {
+                const savedTheme = localStorage.getItem('mcp_theme');
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+
+            loadServers();
+            renderCategories();
+            renderServers();
+        })();
+    </script>
+</body>
+</html>
